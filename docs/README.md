@@ -11,5 +11,5 @@ Every page exists in English and Italian. / Ogni pagina esiste in inglese e in i
 | 5 | [Build from source](en/05-build-from-source.md) | [Compilare dai sorgenti](it/05-compilare.md) |
 | 6 | [Troubleshooting and FAQ](en/06-troubleshooting-faq.md) | [Problemi e FAQ](it/06-problemi-faq.md) |
 
-Website: [ir-remote-tv.pages.dev](https://ir-remote-tv.pages.dev) ·
+Website: [ir-remote-tv.vaultsemplice.com](https://ir-remote-tv.vaultsemplice.com) ·
 [README](../README.md) · [README italiano](../README.it.md)

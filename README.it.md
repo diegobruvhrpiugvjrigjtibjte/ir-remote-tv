@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/diegobruvhrpiugvjrigjtibjte/ir-remote-tv)](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Sito](https://ir-remote-tv.pages.dev) · [Scarica l'APK](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest) · [Documentazione](docs/README.md) · [English](README.md) · **Italiano**
+[Sito](https://ir-remote-tv.vaultsemplice.com) · [Scarica l'APK](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest) · [Documentazione](docs/README.md) · [English](README.md) · **Italiano**
 
 <img src="docs/images/power-signal.svg" alt="Il vero segnale di accensione generato dall'app per una TV Hisense" width="760">
 

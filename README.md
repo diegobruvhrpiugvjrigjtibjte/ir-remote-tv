@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Android 4.4+](https://img.shields.io/badge/Android-4.4%2B-3ddc84)](docs/en/01-install.md)
 
-[Website](https://ir-remote-tv.pages.dev) · [Download APK](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest) · [Documentation](docs/README.md) · **English** · [Italiano](README.it.md)
+[Website](https://ir-remote-tv.vaultsemplice.com) · [Download APK](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest) · [Documentation](docs/README.md) · **English** · [Italiano](README.it.md)
 
 <img src="docs/images/power-signal.svg" alt="The real power signal the app generates for a Hisense TV" width="760">
 

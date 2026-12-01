@@ -22,7 +22,7 @@ says so at the top and greys out the keys.
 
 1. Download `IR-Remote-TV-2.1.apk` from the
    [latest release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
-   or from the [website](https://ir-remote-tv.pages.dev).
+   or from the [website](https://ir-remote-tv.vaultsemplice.com).
 2. Open the file on the phone.
 3. Android asks to allow apps from unknown sources:
    - **Android 4.4 – 7** (Galaxy S4 included): *Settings → Security → Unknown sources* → on.

@@ -21,7 +21,7 @@ trasmettitore lo scrive in alto e disattiva i tasti.
 ## Installare l'APK
 
 1. Scarica `IR-Remote-TV-2.1.apk` dall'[ultima release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
-   o dal [sito](https://ir-remote-tv.pages.dev).
+   o dal [sito](https://ir-remote-tv.vaultsemplice.com).
 2. Apri il file sul telefono.
 3. Android chiede di consentire le app da origini sconosciute:
    - **Android 4.4 – 7** (Galaxy S4 compreso): *Impostazioni → Sicurezza → Origini sconosciute* → attiva.
