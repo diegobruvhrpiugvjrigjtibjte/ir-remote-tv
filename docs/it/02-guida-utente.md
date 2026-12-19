@@ -4,7 +4,8 @@
 
 Dalla versione 2.1 l'app è disegnata come un telecomando vero: tutti i tasti
 stanno in una schermata, niente scorre. Le scritte sui tasti sono in inglese
-come sulla maggior parte dei telecomandi; i menu sono in italiano.
+come sulla maggior parte dei telecomandi; menu e messaggi sono in italiano o
+in inglese, secondo la lingua del telefono.
 
 ## Il telecomando, dall'alto in basso
 
@@ -39,7 +40,8 @@ tenuti premuti**.
 
 ## Comandi vocali
 
-Tocca il **microfono** e parla. Esempi:
+Tocca il **microfono** e parla nella lingua del telefono (italiano o inglese;
+gli esempi in inglese sono nella [guida inglese](../en/02-user-guide.md#voice-commands)). Esempi:
 
 | Di' | Invia |
 |---|---|
@@ -65,6 +67,14 @@ L'elenco completo è in **⋯ → Comandi vocali**.
   modello, uno ogni 1,5 s. Quando la TV reagisce **tocca la riga di stato** per
   fermare: quel modello resta selezionato.
 - **⋯ → Non so la marca**: lo stesso su tutte le marche, un codice ogni 0,8 s.
+
+## Neve sui tasti
+
+Dal 1º dicembre al 6 gennaio cade la neve e si posa sui tasti; premi un tasto e
+la sua neve scivola via. Non copre le scritte e non cambia il funzionamento dei
+tasti. **⋯ → Neve sui tasti** la accende o la spegne in qualsiasi stagione. Non
+parte da sola se le animazioni sono disattivate o se è attivo il risparmio
+energetico.
 
 ## Esempio: Hisense 55E8Q (VIDAA)
 

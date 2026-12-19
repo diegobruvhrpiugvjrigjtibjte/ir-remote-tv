@@ -20,7 +20,7 @@ says so at the top and greys out the keys.
 
 ## Install the APK
 
-1. Download `IR-Remote-TV-2.1.apk` from the
+1. Download `IR-Remote-TV-2.3.apk` from the
    [latest release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
    or from the [website](https://ir-remote-tv.vaultsemplice.com).
 2. Open the file on the phone.
@@ -38,17 +38,20 @@ Connect the phone with USB in **file transfer (MTP)** mode, copy the APK to the
 ### With adb
 
 ```bash
-adb install -r IR-Remote-TV-2.1.apk
+adb install -r IR-Remote-TV-2.3.apk
 ```
 
 ## Updating
 
-A newer version installs over the old one without uninstalling. Your chosen
+From version 2.2 on, a newer version installs over the old one and your chosen
 brand and model are kept.
+
+Versions 2.0 and 2.1 were signed with a different key: **uninstall them first**,
+then install the new one and pick your brand again.
 
 ## Size and permissions
 
-About 105 KB. Permissions: `TRANSMIT_IR` (send infrared) and `VIBRATE` (a short
+About 145 KB. Permissions: `TRANSMIT_IR` (send infrared) and `VIBRATE` (a short
 tick on every key). No internet permission: the app works completely offline
 and collects nothing.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3] - 2026-12-19
+- Snow that settles on the keys from 1 December to 6 January; it can be turned on or off at any time from the ⋯ menu
+
+## [2.2] - 2026-12-18
+- Menus and messages in English or Italian, following the phone's language; voice commands in English too
+- App icon; targets Android 16; layout respects the system bars and stays remote-sized on tablets
+- Own signing key for the release builds instead of the debug key
+- New tests: English voice commands and the real screens on phone and tablet (25 total)
+
 ## [2.1] - 2026-11-15
 - New interface drawn like a physical remote: one screen, no scrolling, vector icons, app keys in Netflix/YouTube/Prime Video/Disney+ style, IR LED indicator
 - Big D-pad that also works as a touchpad; VOL and CH rockers; number pad on demand

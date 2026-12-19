@@ -39,7 +39,7 @@ final class RemoteViews {
     }
 
     // ------------------------------------------------------------------ tasto
-    static final class KeyButton extends View {
+    static final class KeyButton extends View implements SnowView.Ledge {
         final Key key; final String icon, label, style; final boolean round, repeat; final Sender s;
         private boolean down; private final Repeater rep = new Repeater(); private final float d;
         private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG), tx = new Paint(Paint.ANTI_ALIAS_FLAG), rim = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -59,11 +59,15 @@ final class RemoteViews {
             }
         }
 
+        @Override public void ledge(RectF r) {
+            float w = getWidth(), h = getHeight(), m = 2.5f * d, q = Math.min(w, h) / 2;
+            if (round) r.set(w / 2 - q + m, h / 2 - q + m, w / 2 + q - m, h / 2 + q - m); else r.set(m, m, w - m, h - m);
+        }
+        @Override public float ledgeRadius() { float side = Math.min(getWidth(), getHeight()) / 2f - 2.5f * d; return round ? side : Math.min(14 * d, getHeight() / 2f - 2.5f * d); }
+        @Override public boolean ledgePressed() { return down; }
+
         @Override protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight(), m = 2.5f * d;
-            boolean on = key == null || s.has(key);
-            RectF r = round ? new RectF(w / 2 - Math.min(w, h) / 2 + m, h / 2 - Math.min(w, h) / 2 + m, w / 2 + Math.min(w, h) / 2 - m, h / 2 + Math.min(w, h) / 2 - m) : new RectF(m, m, w - m, h - m);
-            float rad = round ? r.width() / 2 : Math.min(14 * d, r.height() / 2);
+            RectF r = new RectF(); ledge(r); float rad = ledgeRadius();
             int col = base(); if (down) col = lighten(col, 0.18f);
             bg.setShader(new LinearGradient(0, r.top, 0, r.bottom, lighten(col, 0.08f), darken(col, 0.18f), Shader.TileMode.CLAMP));
             c.drawRoundRect(r, rad, rad, bg);
@@ -102,13 +106,17 @@ final class RemoteViews {
     }
 
     // ------------------------------------------------------------------ croce direzionale + touchpad
-    static final class DPad extends View {
+    static final class DPad extends View implements SnowView.Ledge {
         private final Sender s; private final float d; private int pressed = -1; private float sx, sy; private boolean moved;
         private final Repeater rep = new Repeater();
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tx = new Paint(Paint.ANTI_ALIAS_FLAG);
         private static final Key[] DIRS = {Key.UP, Key.RIGHT, Key.DOWN, Key.LEFT};
 
         DPad(Context c, Sender s) { super(c); this.s = s; d = c.getResources().getDisplayMetrics().density; tx.setTextAlign(Paint.Align.CENTER); tx.setTypeface(Typeface.DEFAULT_BOLD); }
+
+        @Override public void ledge(RectF r) { float q = R(); r.set(getWidth() / 2f - q, getHeight() / 2f - q, getWidth() / 2f + q, getHeight() / 2f + q); }
+        @Override public float ledgeRadius() { return R(); }
+        @Override public boolean ledgePressed() { return pressed >= 0; }
 
         private float R() { return Math.min(getWidth(), getHeight()) / 2f - 4 * d; }
 
@@ -156,15 +164,18 @@ final class RemoteViews {
     }
 
     // ------------------------------------------------------------------ bilanciere volume / canali
-    static final class Rocker extends View {
+    static final class Rocker extends View implements SnowView.Ledge {
         private final Sender s; private final Key up, dn; private final String label; private final float d; private int pressed = -1;
         private final Repeater rep = new Repeater(); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tx = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         Rocker(Context c, Sender s, Key up, Key dn, String label) { super(c); this.s = s; this.up = up; this.dn = dn; this.label = label; d = c.getResources().getDisplayMetrics().density; tx.setTextAlign(Paint.Align.CENTER); tx.setTypeface(Typeface.DEFAULT_BOLD); }
 
+        @Override public void ledge(RectF r) { float w = getWidth(), h = getHeight(), bw = Math.min(w - 8 * d, h * 0.42f); r.set((w - bw) / 2, 4 * d, (w + bw) / 2, h - 4 * d); }
+        @Override public float ledgeRadius() { return Math.min(getWidth() - 8 * d, getHeight() * 0.42f) / 2; }
+        @Override public boolean ledgePressed() { return pressed >= 0; }
+
         @Override protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight(), bw = Math.min(w - 8 * d, h * 0.42f), l = (w - bw) / 2, t = 4 * d, b = h - 4 * d;
-            RectF r = new RectF(l, t, l + bw, b);
+            RectF r = new RectF(); ledge(r); float w = getWidth(), h = getHeight(), bw = r.width(), l = r.left, t = r.top, b = r.bottom;
             p.setStyle(Paint.Style.FILL); p.setShader(new LinearGradient(l, 0, l + bw, 0, 0xFF323744, 0xFF22252e, Shader.TileMode.CLAMP)); c.drawRoundRect(r, bw / 2, bw / 2, p); p.setShader(null);
             if (pressed >= 0) { p.setColor(0x33FFFFFF); RectF hr = pressed == 0 ? new RectF(l, t, l + bw, (t + b) / 2) : new RectF(l, (t + b) / 2, l + bw, b); c.save(); c.clipRect(hr); c.drawRoundRect(r, bw / 2, bw / 2, p); c.restore(); }
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(d); p.setColor(0x22FFFFFF); c.drawRoundRect(r, bw / 2, bw / 2, p);

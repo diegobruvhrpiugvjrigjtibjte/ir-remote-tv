@@ -5,7 +5,7 @@
 ## Requirements
 
 - JDK 17 (the one bundled with Android Studio works)
-- Android SDK with platform 34 and build tools
+- Android SDK with platform 36 and build tools
 - Node.js 18+ (only to regenerate the database)
 
 ## Build
@@ -15,7 +15,7 @@ git clone https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv.git
 cd ir-remote-tv
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
-./gradlew :app:testDebugUnitTest      # 16 unit tests
+./gradlew :app:testDebugUnitTest      # 26 tests
 ./gradlew :app:assembleRelease        # app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -26,9 +26,11 @@ set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
 gradlew.bat :app:testDebugUnitTest :app:assembleRelease
 ```
 
-The release build is minified and signed with the **debug key** so it installs
-directly. For distribution on a store, configure your own signing key in
-`app/build.gradle.kts`.
+The release build is minified. It is signed with the key described in
+`~/.config/ir-remote-tv/keystore.properties` (or the file named in
+`IRTV_KEYSTORE_PROPS`) with `storeFile`, `storePassword`, `keyAlias` and
+`keyPassword`; without that file it is signed with the **debug key**. For Google
+Play use `:app:bundleRelease`.
 
 ## Project layout
 
@@ -37,7 +39,8 @@ app/src/main/java/app/telecomandoir/
   MainActivity.java   the single remote screen, built in code
   RemoteViews.java    custom key, D-pad/touchpad and rocker views
   Icons.java          vector icons drawn on a 24x24 grid
-  VoiceCommands.java  Italian phrase → key sequence
+  VoiceCommands.java  English or Italian phrase → key sequence
+  SnowView.java       the snow that settles on the keys
   TvDb.java           database model: Key, Btn, Remote, Brand, power sweep
   IrCodec.java        NEC, NECext, NEC42, Samsung32, SIRC, RC5, RC6 encoders
 app/src/main/assets/tvdb.json   the remote database
@@ -49,8 +52,8 @@ tools/gen-brand-docs.cjs   builds the supported-brands pages
 | Setting | Value | Why |
 |---|---|---|
 | `minSdk` | 19 | `ConsumerIrManager` exists since Android 4.4 |
-| `targetSdk` | 21 | Android 5.0, the last official version of the Galaxy S4 |
-| `compileSdk` | 34 | |
+| `targetSdk` | 36 | Android 16, required by Google Play for new apps |
+| `compileSdk` | 36 | |
 
 ## Tests
 
@@ -59,7 +62,7 @@ bits, Samsung32 address repetition, Sony's three frames, RC5 length, RC6
 leader, that **every** button of **every** remote in the database encodes to a
 valid pattern with a plausible carrier, that the Hisense `0xBF00 / 0xF20D`
 power code is present, that the sweep has more than 80 distinct power codes and
-that YouTube and Netflix keys exist on many remotes. `VoiceCommandsTest` checks power, volume, channel numbers, apps, navigation and playback phrases.
+that YouTube and Netflix keys exist on many remotes. `VoiceCommandsTest` checks power, volume, channel numbers, apps, navigation and playback phrases in both languages. `StoreScreensTest` opens the real screens at phone and tablet size (Robolectric) and checks the snow switch.
 
 ## Regenerate the database
 

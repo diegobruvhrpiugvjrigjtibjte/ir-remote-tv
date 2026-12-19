@@ -30,6 +30,56 @@ final class VoiceCommands {
 
     private static List<Key> repeat(Key k, int times) { List<Key> l = new ArrayList<>(); for (int i = 0; i < Math.max(1, Math.min(times, 20)); i++) l.add(k); return l; }
 
+    private static final String[] NUM_WORDS_EN = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"};
+
+    static List<Key> parse(String phrase, boolean english) { return english ? parseEn(phrase) : parse(phrase); }
+
+    private static List<Key> one(Key k) { List<Key> l = new ArrayList<>(); l.add(k); return l; }
+
+    /** Le stesse frasi in inglese, per i telefoni che non sono in italiano. */
+    static List<Key> parseEn(String phrase) {
+        String n = norm(phrase.replace("'", ""));
+        int num = number(n);
+        if (num < 0) for (int i = 0; i < NUM_WORDS_EN.length; i++) if (n.contains(" " + NUM_WORDS_EN[i] + " ")) { num = i; break; }
+        if (has(n, "netflix")) return one(Key.NETFLIX);
+        if (has(n, "youtube", "you tube")) return one(Key.YOUTUBE);
+        if (has(n, "prime", "amazon")) return one(Key.PRIME);
+        if (has(n, "disney")) return one(Key.DISNEY);
+        if (has(n, "spotify")) return one(Key.SPOTIFY);
+        if (has(n, "mute", "unmute", "silence")) return one(Key.MUTE);
+        boolean ch = has(n, "channel", "program");
+        if (has(n, "last channel")) return one(Key.LAST);
+        if (ch && has(n, "next", "up")) return one(Key.CH_UP);
+        if (ch && has(n, "previous", "down", "back")) return one(Key.CH_DOWN);
+        if (ch && num >= 0) { List<Key> out = new ArrayList<>(); for (char d : String.valueOf(num).toCharArray()) out.add(Key.valueOf("D" + d)); out.add(Key.OK); return out; }
+        boolean vol = has(n, "volume", "sound");
+        if (has(n, "louder", "turn it up") || (vol && has(n, "up", "raise", "increase", "higher"))) return repeat(Key.VOL_UP, num > 0 ? num : 3);
+        if (has(n, "quieter", "turn it down") || (vol && has(n, "down", "lower", "decrease", "reduce"))) return repeat(Key.VOL_DOWN, num > 0 ? num : 3);
+        if (has(n, "turn on", "turn off", "power", "switch on", "switch off", "on", "off")) return one(Key.POWER);
+        if (has(n, "fast forward", "forward", "skip")) return one(Key.FFWD);
+        if (has(n, "rewind")) return one(Key.REW);
+        if (has(n, "home")) return one(Key.HOME);
+        if (has(n, "back")) return one(Key.BACK);
+        if (has(n, "exit", "close")) return one(Key.EXIT);
+        if (has(n, "up")) return repeat(Key.UP, num > 0 ? num : 1);
+        if (has(n, "down")) return repeat(Key.DOWN, num > 0 ? num : 1);
+        if (has(n, "left")) return repeat(Key.LEFT, num > 0 ? num : 1);
+        if (has(n, "right")) return repeat(Key.RIGHT, num > 0 ? num : 1);
+        if (has(n, "ok", "okay", "select", "confirm", "enter")) return one(Key.OK);
+        if (has(n, "pause")) return one(Key.PAUSE);
+        if (has(n, "play", "resume", "continue")) return one(Key.PLAY);
+        if (has(n, "stop")) return one(Key.STOP);
+        if (has(n, "source", "input", "hdmi")) return one(Key.INPUT);
+        if (has(n, "settings", "setup")) return one(Key.SETTINGS);
+        if (has(n, "menu")) return one(Key.MENU);
+        if (has(n, "guide", "epg")) return one(Key.GUIDE);
+        if (has(n, "info", "information")) return one(Key.INFO);
+        if (has(n, "subtitles", "subtitle", "captions")) return one(Key.SUBTITLE);
+        if (has(n, "sleep", "timer")) return one(Key.SLEEP);
+        if (has(n, "teletext", "text")) return one(Key.TEXT);
+        return new ArrayList<>();
+    }
+
     /** Restituisce i tasti da inviare, o una lista vuota se la frase non è riconosciuta. */
     static List<Key> parse(String phrase) {
         String n = norm(phrase);

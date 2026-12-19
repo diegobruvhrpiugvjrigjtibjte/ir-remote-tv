@@ -20,7 +20,7 @@ trasmettitore lo scrive in alto e disattiva i tasti.
 
 ## Installare l'APK
 
-1. Scarica `IR-Remote-TV-2.1.apk` dall'[ultima release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
+1. Scarica `IR-Remote-TV-2.3.apk` dall'[ultima release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest)
    o dal [sito](https://ir-remote-tv.vaultsemplice.com).
 2. Apri il file sul telefono.
 3. Android chiede di consentire le app da origini sconosciute:
@@ -37,17 +37,20 @@ l'APK nella cartella `Download` della memoria interna, poi sul telefono apri
 ### Con adb
 
 ```bash
-adb install -r IR-Remote-TV-2.1.apk
+adb install -r IR-Remote-TV-2.3.apk
 ```
 
 ## Aggiornare
 
-Una versione nuova si installa sopra la vecchia senza disinstallare. Marca e
+Dalla 2.2 in poi una versione nuova si installa sopra la vecchia, e marca e
 modello scelti restano salvati.
+
+Le versioni 2.0 e 2.1 erano firmate con un'altra chiave: **disinstallale prima**,
+poi installa la nuova e scegli di nuovo la marca.
 
 ## Dimensione e permessi
 
-Circa 105 KB. Permessi: `TRANSMIT_IR` (inviare infrarossi) e `VIBRATE` (una
+Circa 145 KB. Permessi: `TRANSMIT_IR` (inviare infrarossi) e `VIBRATE` (una
 breve vibrazione a ogni tasto). Nessun permesso internet: l'app funziona
 completamente offline e non raccoglie niente.
 

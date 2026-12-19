@@ -44,4 +44,16 @@ public class VoiceCommandsTest {
         assertEquals(Arrays.asList(Key.SETTINGS), p("impostazioni"));
         assertTrue(p("bla bla").isEmpty());
     }
+    private static List<Key> en(String s) { return VoiceCommands.parse(s, true); }
+    @Test public void english() {
+        assertEquals(Arrays.asList(Key.POWER), en("turn on the TV")); assertEquals(Arrays.asList(Key.POWER), en("Turn off"));
+        assertEquals(3, en("volume up").size()); assertEquals(Key.VOL_UP, en("turn the volume up").get(0));
+        assertEquals(5, en("volume up by five").size()); assertEquals(Key.VOL_DOWN, en("lower the volume").get(0));
+        assertEquals(Arrays.asList(Key.MUTE), en("mute"));
+        assertEquals(Arrays.asList(Key.D1, Key.D2, Key.OK), en("channel 12")); assertEquals(Arrays.asList(Key.CH_UP), en("next channel"));
+        assertEquals(Arrays.asList(Key.NETFLIX), en("open Netflix")); assertEquals(Arrays.asList(Key.HOME), en("go home"));
+        assertEquals(Arrays.asList(Key.RIGHT, Key.RIGHT, Key.RIGHT), en("right 3")); assertEquals(Arrays.asList(Key.BACK), en("go back"));
+        assertEquals(Arrays.asList(Key.FFWD), en("fast forward")); assertEquals(Arrays.asList(Key.INPUT), en("change source"));
+        assertTrue(en("bla bla").isEmpty());
+    }
 }

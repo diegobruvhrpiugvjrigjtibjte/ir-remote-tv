@@ -4,7 +4,7 @@
 
 Since version 2.1 the app looks like a physical remote: every key fits on one
 screen, nothing scrolls. Labels on the keys are in English, as on most TV
-remotes; menus are in Italian.
+remotes; menus and messages are in English or Italian, like the phone.
 
 ## The remote, top to bottom
 
@@ -38,32 +38,42 @@ Volume, channels, arrows, rewind and fast forward **repeat while held**.
 
 ## Voice commands
 
-Tap the **microphone** and speak in Italian. Examples:
+Tap the **microphone** and speak in the language of the phone (English or
+Italian). Examples in English; the Italian ones are in the
+[Italian guide](../it/02-guida-utente.md#comandi-vocali):
 
 | Say | Sends |
 |---|---|
-| "accendi", "spegni" | Power |
-| "alza il volume", "alza il volume di 5", "abbassa", "muto" | VOL+ ×3 / ×5, VOL− ×3, MUTE |
-| "canale 12", "canale successivo", "canale precedente" | 1, 2, OK / CH+ / CH− |
+| "turn on", "turn off" | Power |
+| "volume up", "volume up by 5", "volume down", "mute" | VOL+ ×3 / ×5, VOL− ×3, MUTE |
+| "channel 12", "next channel", "previous channel" | 1, 2, OK / CH+ / CH− |
 | "Netflix", "YouTube", "Prime", "Disney" | App keys |
-| "home", "indietro", "ok", "esci" | Navigation |
-| "su", "giù", "destra 3", "sinistra" | Arrows |
-| "pausa", "play", "stop", "avanti" | Playback |
-| "sorgente", "impostazioni", "guida", "info", "sottotitoli" | Other keys |
+| "home", "back", "ok", "exit" | Navigation |
+| "up", "down", "right 3", "left" | Arrows |
+| "pause", "play", "stop", "fast forward" | Playback |
+| "source", "settings", "guide", "info", "subtitles" | Other keys |
 
 The app uses the phone's speech service (the Google app) and asks for offline
-recognition when the Italian language pack is downloaded. The full list is in
-**⋯ → Comandi vocali**.
+recognition when the language pack is downloaded. The list is in
+**⋯ → Voice commands**.
 
 ## Choosing the brand and the model
 
 - Tap the **brand chip**, search your brand, tap it.
-- **Long-press** the chip (or **⋯ → Cambia modello**) to pick another remote of
+- **Long-press** the chip (or **⋯ → Change remote model**) to pick another remote of
   the same brand.
-- **⋯ → Trova il modello giusto**: sends the power code of each model, one
+- **⋯ → Find the right model**: sends the power code of each model, one
   every 1.5 s. When the TV reacts, **tap the status line** to stop: that model
   stays selected.
-- **⋯ → Non so la marca**: the same across every brand, one code every 0.8 s.
+- **⋯ → I don't know the brand**: the same across every brand, one code every 0.8 s.
+
+## Snow on the buttons
+
+From 1 December to 6 January snow falls behind your finger and settles on the
+keys; press a key and its snow slides off. It never covers the labels and does
+not change how the keys work. **⋯ → Snow on the buttons** turns it on or off in
+any season. It does not start by itself when animations are turned off or the
+battery saver is on.
 
 ## Example: Hisense 55E8Q (VIDAA)
 

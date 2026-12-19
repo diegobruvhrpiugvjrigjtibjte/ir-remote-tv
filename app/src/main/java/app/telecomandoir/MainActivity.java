@@ -42,11 +42,12 @@ import app.telecomandoir.TvDb.Key;
 /** Telecomando universale a infrarossi: una sola schermata senza scorrimento, disegnata come un telecomando vero. */
 public class MainActivity extends Activity implements RemoteViews.Sender {
     private static final int VOICE = 7;
+    private static final int BODY_MAX_W = 460, BODY_MAX_H = 1000;
     private ConsumerIrManager ir; private Vibrator vib; private float d; private SharedPreferences prefs;
     private TvDb.Brand brand; private TvDb.Remote remote; private boolean toggle, sweeping;
     private final Handler h = new Handler(Looper.getMainLooper());
     private final List<View> all = new ArrayList<>();
-    private TextView brandChip, status; private View led;
+    private TextView brandChip, status; private View led; private SnowView snow;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -58,12 +59,17 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
             String bn = prefs.getString("brand", "Hisense"); brand = TvDb.BRANDS.get(0); for (TvDb.Brand x : TvDb.BRANDS) if (x.name.equals(bn)) brand = x;
             remote = brand.remotes.get(Math.max(0, Math.min(prefs.getInt("remote", 0), brand.remotes.size() - 1)));
         }
-        setContentView(build());
+        FrameLayout root = build(); setContentView(root);
+        snow = new SnowView(this, root, true, 5); addContentView(snow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); snow.setSnowing(SnowView.enabled(this, prefs));
         refresh();
-        if (TvDb.BRANDS.isEmpty()) say("Database dei telecomandi non trovato.", true);
-        else if (!canSend()) say("Questo telefono non ha il trasmettitore a infrarossi.", true);
-        else say("Punta la cima verso la TV · trascina sulla croce per scorrere", false);
+        if (TvDb.BRANDS.isEmpty()) say(t("Remote database not found.", "Database dei telecomandi non trovato."), true);
+        else if (!canSend()) say(t("This phone has no infrared transmitter.", "Questo telefono non ha il trasmettitore a infrarossi."), true);
+        else say(t("Point the top edge at the TV · drag on the pad to scroll", "Punta la cima verso la TV · trascina sulla croce per scorrere"), false);
     }
+
+    /** Testi in italiano se il telefono è in italiano, altrimenti in inglese. */
+    private static boolean it() { return "it".equals(java.util.Locale.getDefault().getLanguage()); }
+    private static String t(String en, String it) { return it() ? it : en; }
 
     // ------------------------------------------------------------------ invio
     private boolean canSend() { return ir != null && ir.hasIrEmitter(); }
@@ -96,13 +102,23 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
     private KeyButton action(String icon, String label, String style, boolean round, View.OnClickListener l) { KeyButton b = k(null, icon, label, style, round, false); b.setOnClickListener(l); return b; }
     private View w(View v, float weight) { v.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, weight)); return v; }
 
-    private View build() {
+    private FrameLayout build() {
         FrameLayout root = new FrameLayout(this);
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF141B33, 0xFF0A0C14, 0xFF1E1230}));
 
         LinearLayout body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL); body.setPadding(px(12), px(8), px(12), px(14));
         GradientDrawable bd = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF262A34, 0xFF17191F, 0xFF101217}); bd.setCornerRadius(px(40)); bd.setStroke(px(1), 0xFF353A46); body.setBackground(bd);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT); blp.setMargins(px(14), px(10), px(14), px(10)); root.addView(body, blp);
+        if (android.os.Build.VERSION.SDK_INT >= 30) root.setOnApplyWindowInsetsListener((v, in) -> {
+            android.graphics.Insets b = in.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+            v.setPadding(b.left, b.top, b.right, b.bottom); return android.view.WindowInsets.CONSUMED;
+        });
+        root.addOnLayoutChangeListener((v, l, tp, r, bt, ol, ot, or, ob) -> {
+            int free = r - l - v.getPaddingLeft() - v.getPaddingRight(), freeH = bt - tp - v.getPaddingTop() - v.getPaddingBottom();
+            int side = Math.max(px(14), (free - px(BODY_MAX_W)) / 2), vert = Math.max(px(10), (freeH - px(BODY_MAX_H)) / 2);
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) body.getLayoutParams();
+            if (lp.leftMargin != side || lp.topMargin != vert) { lp.setMargins(side, vert, side, vert); body.post(body::requestLayout); }
+        });
 
         // LED a infrarossi in cima: si accende a ogni invio
         LinearLayout ledRow = new LinearLayout(this); ledRow.setGravity(Gravity.CENTER);
@@ -148,26 +164,28 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
         if (TvDb.BRANDS.isEmpty()) return;
         final List<String> names = new ArrayList<>(); for (TvDb.Brand x : TvDb.BRANDS) names.add(x.name);
         LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(px(16), px(8), px(16), 0);
-        final EditText search = new EditText(this); search.setHint("Cerca la marca"); search.setSingleLine(true); box.addView(search);
+        final EditText search = new EditText(this); search.setHint(t("Search the brand", "Cerca la marca")); search.setSingleLine(true); box.addView(search);
         final ListView lv = new ListView(this); final ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>(names)); lv.setAdapter(ad); box.addView(lv, new LinearLayout.LayoutParams(-1, px(340)));
-        final AlertDialog dlg = new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("Marca della TV (" + names.size() + ")").setView(box).setNegativeButton("Chiudi", null).create();
+        final AlertDialog dlg = new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle(t("TV brand (", "Marca della TV (") + names.size() + ")").setView(box).setNegativeButton(t("Close", "Chiudi"), null).create();
         search.addTextChangedListener(new TextWatcher() { public void beforeTextChanged(CharSequence s, int a, int b, int c) { } public void onTextChanged(CharSequence s, int a, int b, int c) { ad.getFilter().filter(s); } public void afterTextChanged(Editable s) { } });
-        lv.setOnItemClickListener((p, v, pos, id) -> { String n = ad.getItem(pos); for (TvDb.Brand x : TvDb.BRANDS) if (x.name.equals(n)) { sweeping = false; select(x, x.remotes.get(0)); say(x.name + ": premi accensione. Non reagisce? Menu ⋯ → Trova il modello", false); } dlg.dismiss(); });
+        lv.setOnItemClickListener((p, v, pos, id) -> { String n = ad.getItem(pos); for (TvDb.Brand x : TvDb.BRANDS) if (x.name.equals(n)) { sweeping = false; select(x, x.remotes.get(0)); say(x.name + t(": press power. No reaction? Menu ⋯ → Find the model", ": premi accensione. Non reagisce? Menu ⋯ → Trova il modello"), false); } dlg.dismiss(); });
         dlg.show();
     }
 
     private void pickModel() {
         if (brand == null) return;
         String[] items = new String[brand.remotes.size()];
-        for (int i = 0; i < items.length; i++) items[i] = (i + 1) + ".  " + brand.remotes.get(i).name + "  (" + brand.remotes.get(i).keys.size() + " tasti)";
-        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("Telecomando " + brand.name).setSingleChoiceItems(items, brand.remotes.indexOf(remote), (dl, i) -> { select(brand, brand.remotes.get(i)); dl.dismiss(); }).setNegativeButton("Chiudi", null).show();
+        for (int i = 0; i < items.length; i++) items[i] = (i + 1) + ".  " + brand.remotes.get(i).name + "  (" + brand.remotes.get(i).keys.size() + t(" keys)", " tasti)");
+        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle(t(brand.name + " remote", "Telecomando " + brand.name)).setSingleChoiceItems(items, brand.remotes.indexOf(remote), (dl, i) -> { select(brand, brand.remotes.get(i)); dl.dismiss(); }).setNegativeButton(t("Close", "Chiudi"), null).show();
     }
 
     private void menu() {
         if (TvDb.BRANDS.isEmpty()) return;
-        String[] items = {"Cambia marca (" + brand.name + ")", "Cambia modello di telecomando", "Trova il modello giusto di " + brand.name, "Non so la marca: prova tutte le TV", "Tastierino numerico e altri tasti", "Comandi vocali: esempi"};
+        String[] items = it()
+            ? new String[]{"Cambia marca (" + brand.name + ")", "Cambia modello di telecomando", "Trova il modello giusto di " + brand.name, "Non so la marca: prova tutte le TV", "Tastierino numerico e altri tasti", "Comandi vocali: esempi", snow.snowing() ? "Neve sui tasti: spegni" : "Neve sui tasti: accendi"}
+            : new String[]{"Change brand (" + brand.name + ")", "Change remote model", "Find the right " + brand.name + " model", "I don't know the brand: try every TV", "Number pad and more keys", "Voice commands: examples", snow.snowing() ? "Snow on the buttons: turn off" : "Snow on the buttons: turn on"};
         new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setItems(items, (dl, i) -> {
-            switch (i) { case 0: pickBrand(); break; case 1: pickModel(); break; case 2: sweep(false); break; case 3: sweep(true); break; case 4: numpad(); break; default: voiceHelp(); }
+            switch (i) { case 0: pickBrand(); break; case 1: pickModel(); break; case 2: sweep(false); break; case 3: sweep(true); break; case 4: numpad(); break; case 5: voiceHelp(); break; default: snow.choose(prefs, !snow.snowing()); }
         }).show();
     }
 
@@ -175,25 +193,25 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
         LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(px(12), px(12), px(12), px(4)); box.setBackgroundColor(0xFF17191F);
         String[][] rows = {{"1", "2", "3"}, {"4", "5", "6"}, {"7", "8", "9"}};
         for (String[] r : rows) box.addView(row(1f, k(Key.valueOf("D" + r[0]), null, r[0]), k(Key.valueOf("D" + r[1]), null, r[1]), k(Key.valueOf("D" + r[2]), null, r[2])));
-        box.addView(row(1f, k(Key.LAST, null, "ULTIMO"), k(Key.D0, null, "0"), k(Key.CHLIST, "list", "LIST")));
+        box.addView(row(1f, k(Key.LAST, null, t("LAST", "ULTIMO")), k(Key.D0, null, "0"), k(Key.CHLIST, "list", "LIST")));
         box.addView(row(1f, k(Key.SPOTIFY, null, null, "spotify", false, false), k(Key.TEXT, "text", "TELETEXT"), k(Key.SLEEP, "sleep", "SLEEP")));
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, px(64)));
         for (View v : all) if (v instanceof KeyButton) ((KeyButton) v).refresh();
-        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setView(box).setPositiveButton("Fatto", null).show();
+        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setView(box).setPositiveButton(t("Done", "Fatto"), null).show();
     }
 
     // ------------------------------------------------------------------ ricerca del modello
-    private void stopSweep() { if (sweeping) { sweeping = false; say("Selezionato: " + brand.name + " " + remote.name, false); refresh(); } }
+    private void stopSweep() { if (sweeping) { sweeping = false; say(t("Selected: ", "Selezionato: ") + brand.name + " " + remote.name, false); refresh(); } }
     private void sweep(final boolean everyBrand) {
-        if (!canSend()) { say("Serve un telefono con trasmettitore a infrarossi.", true); return; }
+        if (!canSend()) { say(t("You need a phone with an infrared transmitter.", "Serve un telefono con trasmettitore a infrarossi."), true); return; }
         final List<TvDb.Entry> list = new ArrayList<>(); for (TvDb.Entry e : TvDb.powerSweep()) if (everyBrand || e.brand == brand) list.add(e);
         if (list.isEmpty()) return; sweeping = true;
         h.post(new Runnable() { int i = 0; @Override public void run() {
             if (!sweeping) return;
-            if (i >= list.size()) { sweeping = false; say("Provati tutti: il telecomando di questa TV non è nel database.", true); return; }
+            if (i >= list.size()) { sweeping = false; say(t("Tried them all: this TV's remote is not in the database.", "Provati tutti: il telecomando di questa TV non è nel database."), true); return; }
             TvDb.Entry e = list.get(i++); brand = e.brand; remote = e.remote; toggle = !toggle; transmit(e.power);
             prefs.edit().putString("brand", brand.name).putInt("remote", brand.remotes.indexOf(remote)).apply(); refresh();
-            status.setTextColor(0xFFFFD27A); status.setText("TOCCA QUI per fermare · " + i + "/" + list.size() + " · " + e.remote.name);
+            status.setTextColor(0xFFFFD27A); status.setText(t("TAP HERE to stop · ", "TOCCA QUI per fermare · ") + i + "/" + list.size() + " · " + e.remote.name);
             h.postDelayed(this, everyBrand ? 800 : 1500); } });
     }
 
@@ -201,29 +219,29 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
     private void voice() {
         Intent it = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        it.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "it-IT"); it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        it.putExtra(RecognizerIntent.EXTRA_LANGUAGE, t("en-US", "it-IT")); it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         it.putExtra("android.speech.extra.PREFER_OFFLINE", true);
-        it.putExtra(RecognizerIntent.EXTRA_PROMPT, "Es. \"alza il volume\", \"canale 5\", \"Netflix\"");
-        try { startActivityForResult(it, VOICE); } catch (ActivityNotFoundException e) { say("Riconoscimento vocale non disponibile: installa o aggiorna l'app Google.", true); }
+        it.putExtra(RecognizerIntent.EXTRA_PROMPT, t("E.g. \"volume up\", \"channel 5\", \"Netflix\"", "Es. \"alza il volume\", \"canale 5\", \"Netflix\""));
+        try { startActivityForResult(it, VOICE); } catch (ActivityNotFoundException e) { say(t("Speech recognition not available: install or update the Google app.", "Riconoscimento vocale non disponibile: installa o aggiorna l'app Google."), true); }
     }
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req != VOICE || res != RESULT_OK || data == null) return;
         ArrayList<String> said = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS); if (said == null || said.isEmpty()) return;
         for (String s : said) {
-            final List<Key> keys = VoiceCommands.parse(s);
+            final List<Key> keys = VoiceCommands.parse(s, !it());
             if (keys.isEmpty()) continue;
-            if (!has(keys.get(0))) { say("\"" + s + "\": questo telecomando non ha quel tasto.", true); return; }
+            if (!has(keys.get(0))) { say("\"" + s + "\"" + t(": this remote does not have that key.", ": questo telecomando non ha quel tasto."), true); return; }
             say("\"" + s + "\" → " + label(keys.get(0)) + (keys.size() > 1 ? " ×" + keys.size() : ""), false);
             for (int i = 0; i < keys.size(); i++) { final Key k = keys.get(i); h.postDelayed(() -> press(k, false), 380L * i); }
             return;
         }
-        say("Non ho capito \"" + said.get(0) + "\". Menu ⋯ → Comandi vocali.", true);
+        say(t("I did not understand \"" + said.get(0) + "\". Menu ⋯ → Voice commands.", "Non ho capito \"" + said.get(0) + "\". Menu ⋯ → Comandi vocali."), true);
     }
     private static String label(Key k) { String n = k.name(); return n.length() == 2 && n.charAt(0) == 'D' ? n.substring(1) : n.replace('_', ' ').toLowerCase(); }
     private void voiceHelp() {
-        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("Comandi vocali")
-            .setMessage("Premi il microfono e di', per esempio:\n\n• accendi / spegni\n• alza il volume (di 5) · abbassa · muto\n• canale 5 · canale successivo\n• Netflix · YouTube · Prime · Disney\n• home · indietro · ok · esci\n• su · giù · destra 3 · sinistra\n• pausa · play · stop · avanti\n• sorgente · impostazioni · guida · info\n\nIl riconoscimento usa il servizio vocale del telefono e preferisce quello offline, se la lingua italiana è scaricata.")
+        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle(t("Voice commands", "Comandi vocali"))
+            .setMessage(t("Tap the microphone and say, for example:\n\n• turn on / turn off\n• volume up (by 5) · volume down · mute\n• channel 5 · next channel\n• Netflix · YouTube · Prime · Disney\n• home · back · ok · exit\n• up · down · right 3 · left\n• pause · play · stop · fast forward\n• source · settings · guide · info\n\nRecognition uses the phone's speech service and prefers the offline one, if the English language pack is downloaded.", "Premi il microfono e di', per esempio:\n\n• accendi / spegni\n• alza il volume (di 5) · abbassa · muto\n• canale 5 · canale successivo\n• Netflix · YouTube · Prime · Disney\n• home · indietro · ok · esci\n• su · giù · destra 3 · sinistra\n• pausa · play · stop · avanti\n• sorgente · impostazioni · guida · info\n\nIl riconoscimento usa il servizio vocale del telefono e preferisce quello offline, se la lingua italiana è scaricata."))
             .setPositiveButton("Ok", null).show();
     }
 }

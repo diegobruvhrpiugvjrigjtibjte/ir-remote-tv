@@ -5,7 +5,7 @@
 ## Requisiti
 
 - JDK 17 (va bene quello incluso in Android Studio)
-- Android SDK con la piattaforma 34 e i build tools
+- Android SDK con la piattaforma 36 e i build tools
 - Node.js 18+ (solo per rigenerare il database)
 
 ## Compilare
@@ -15,7 +15,7 @@ git clone https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv.git
 cd ir-remote-tv
 echo "sdk.dir=/percorso/di/Android/Sdk" > local.properties
 
-./gradlew :app:testDebugUnitTest      # 16 test unitari
+./gradlew :app:testDebugUnitTest      # 26 prove
 ./gradlew :app:assembleRelease        # app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -26,9 +26,11 @@ set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
 gradlew.bat :app:testDebugUnitTest :app:assembleRelease
 ```
 
-La build di rilascio è ridotta e firmata con la **chiave di debug**, così si
-installa subito. Per pubblicarla su uno store configura la tua chiave in
-`app/build.gradle.kts`.
+La build di rilascio è ridotta. È firmata con la chiave descritta in
+`~/.config/ir-remote-tv/keystore.properties` (o nel file indicato da
+`IRTV_KEYSTORE_PROPS`) con `storeFile`, `storePassword`, `keyAlias` e
+`keyPassword`; senza quel file usa la **chiave di debug**. Per Google Play usa
+`:app:bundleRelease`.
 
 ## Struttura
 
@@ -37,7 +39,8 @@ app/src/main/java/app/telecomandoir/
   MainActivity.java   l'unica schermata del telecomando, costruita in codice
   RemoteViews.java    viste personalizzate: tasto, croce/touchpad, bilanciere
   Icons.java          icone vettoriali disegnate su griglia 24x24
-  VoiceCommands.java  frase in italiano → sequenza di tasti
+  VoiceCommands.java  frase in italiano o inglese → sequenza di tasti
+  SnowView.java       la neve che si posa sui tasti
   TvDb.java           modello del database: Key, Btn, Remote, Brand, ricerca
   IrCodec.java        codificatori NEC, NECext, NEC42, Samsung32, SIRC, RC5, RC6
 app/src/main/assets/tvdb.json   il database dei telecomandi
@@ -49,8 +52,8 @@ tools/gen-brand-docs.cjs   genera le pagine delle marche supportate
 | Impostazione | Valore | Perché |
 |---|---|---|
 | `minSdk` | 19 | `ConsumerIrManager` esiste da Android 4.4 |
-| `targetSdk` | 21 | Android 5.0, l'ultima versione ufficiale del Galaxy S4 |
-| `compileSdk` | 34 | |
+| `targetSdk` | 36 | Android 16, richiesto da Google Play per le app nuove |
+| `compileSdk` | 36 | |
 
 ## Test
 
@@ -60,7 +63,7 @@ la lunghezza RC5, la guida RC6, che **ogni** tasto di **ogni** telecomando del
 database diventi un pattern valido con una portante plausibile, che il codice
 Hisense `0xBF00 / 0xF20D` ci sia, che la ricerca abbia più di 80 codici di
 accensione diversi e che i tasti YouTube e Netflix siano presenti su molti
-telecomandi. `VoiceCommandsTest` controlla le frasi per accensione, volume, numeri dei canali, app, navigazione e riproduzione.
+telecomandi. `VoiceCommandsTest` controlla le frasi per accensione, volume, numeri dei canali, app, navigazione e riproduzione nelle due lingue. `StoreScreensTest` apre le schermate vere a misura di telefono e tablet (Robolectric) e controlla l'interruttore della neve.
 
 ## Rigenerare il database
 
