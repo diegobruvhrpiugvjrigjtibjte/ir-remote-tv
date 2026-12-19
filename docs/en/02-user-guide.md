@@ -69,7 +69,7 @@ recognition when the language pack is downloaded. The list is in
 
 ## Snow on the buttons
 
-From 1 December to 6 January snow falls behind your finger and settles on the
+From 1 December to 8 January snow falls behind your finger and settles on the
 keys; press a key and its snow slides off. It never covers the labels and does
 not change how the keys work. **⋯ → Snow on the buttons** turns it on or off in
 any season. It does not start by itself when animations are turned off or the

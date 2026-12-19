@@ -70,7 +70,7 @@ L'elenco completo è in **⋯ → Comandi vocali**.
 
 ## Neve sui tasti
 
-Dal 1º dicembre al 6 gennaio cade la neve e si posa sui tasti; premi un tasto e
+Dal 1º dicembre all'8 gennaio cade la neve e si posa sui tasti; premi un tasto e
 la sua neve scivola via. Non copre le scritte e non cambia il funzionamento dei
 tasti. **⋯ → Neve sui tasti** la accende o la spegne in qualsiasi stagione. Non
 parte da sola se le animazioni sono disattivate o se è attivo il risparmio

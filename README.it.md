@@ -24,7 +24,7 @@
 - **Ricerca del modello**: prova il codice di accensione di ogni modello di una marca, o di tutte le marche, finché la TV reagisce
 - **Tieni premuto per ripetere** volume, canali e frecce; vibrazione a ogni tasto
 - **Inglese e italiano**, secondo la lingua del telefono
-- **Neve sui tasti** dal 1º dicembre al 6 gennaio: si posa sui tasti e scivola via quando li premi. Si accende e si spegne quando vuoi dal menu ⋯
+- **Neve sui tasti** dal 1º dicembre all'8 gennaio: si posa sui tasti e scivola via quando li premi. Si accende e si spegne quando vuoi dal menu ⋯
 - **Segnali generati sul telefono**: NEC, NECext, NEC42, Samsung32, Sony SIRC, Philips RC5/RC6 e codici grezzi
 
 ## Requisiti
@@ -33,7 +33,7 @@ Un telefono con **trasmettitore a infrarossi**, come Samsung Galaxy S4/S5/Note 3
 
 ## Installazione
 
-Scarica `IR-Remote-TV-2.3.apk` dall'[ultima release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest), aprilo sul telefono, consenti le origini sconosciute e installa. Passo per passo: [Installazione](docs/it/01-installazione.md).
+Scarica `IR-Remote-TV-2.3.1.apk` dall'[ultima release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest), aprilo sul telefono, consenti le origini sconosciute e installa. Passo per passo: [Installazione](docs/it/01-installazione.md).
 
 Hai la 2.1 o una versione più vecchia? Disinstallala prima: dalla 2.2 l'APK è firmato con una chiave sua, quindi Android non lo installa sopra il vecchio. Devi solo scegliere di nuovo la marca.
 

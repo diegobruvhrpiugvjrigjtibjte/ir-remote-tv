@@ -17,8 +17,8 @@ android {
         applicationId = "app.telecomandoir"
         minSdk = 19          // ConsumerIrManager esiste dalla 4.4
         targetSdk = 36       // richiesto da Google Play per le app nuove
-        versionCode = 6
-        versionName = "2.3"
+        versionCode = 7
+        versionName = "2.3.1"
     }
     signingConfigs {
         if (releaseProps.getProperty("storeFile") != null) create("release") {

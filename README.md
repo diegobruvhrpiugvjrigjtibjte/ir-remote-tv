@@ -25,7 +25,7 @@
 - **Model finder**: tries the power code of every model of a brand, or of every brand, until the TV reacts
 - **Hold to repeat** for volume, channels and arrows; vibration on every key
 - **English and Italian**, following the phone's language
-- **Snow on the buttons** from 1 December to 6 January: it settles on the keys and slides off when you press them. Turn it on or off whenever you like from the ⋯ menu
+- **Snow on the buttons** from 1 December to 8 January: it settles on the keys and slides off when you press them. Turn it on or off whenever you like from the ⋯ menu
 - **Signals generated on the phone**: NEC, NECext, NEC42, Samsung32, Sony SIRC, Philips RC5/RC6 and raw codes
 
 ## Requirements
@@ -34,7 +34,7 @@ A phone with an **infrared transmitter**, such as the Samsung Galaxy S4/S5/Note 
 
 ## Install
 
-Download `IR-Remote-TV-2.3.apk` from the [latest release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest), open it on the phone, allow unknown sources and install. Step by step: [Install](docs/en/01-install.md).
+Download `IR-Remote-TV-2.3.1.apk` from the [latest release](https://github.com/diegobruvhrpiugvjrigjtibjte/ir-remote-tv/releases/latest), open it on the phone, allow unknown sources and install. Step by step: [Install](docs/en/01-install.md).
 
 Coming from 2.1 or older? Uninstall it first: since 2.2 the APK is signed with its own key, so Android does not install it over the old one. You only have to pick your brand again.
 

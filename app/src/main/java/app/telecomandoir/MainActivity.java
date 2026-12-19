@@ -60,7 +60,7 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
             remote = brand.remotes.get(Math.max(0, Math.min(prefs.getInt("remote", 0), brand.remotes.size() - 1)));
         }
         FrameLayout root = build(); setContentView(root);
-        snow = new SnowView(this, root, true, 5); addContentView(snow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); snow.setSnowing(SnowView.enabled(this, prefs));
+        snow = new SnowView(this, prefs, root, true, 5); addContentView(snow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); snow.setSnowing(SnowView.enabled(this, prefs));
         refresh();
         if (TvDb.BRANDS.isEmpty()) say(t("Remote database not found.", "Database dei telecomandi non trovato."), true);
         else if (!canSend()) say(t("This phone has no infrared transmitter.", "Questo telefono non ha il trasmettitore a infrarossi."), true);
@@ -185,7 +185,7 @@ public class MainActivity extends Activity implements RemoteViews.Sender {
             ? new String[]{"Cambia marca (" + brand.name + ")", "Cambia modello di telecomando", "Trova il modello giusto di " + brand.name, "Non so la marca: prova tutte le TV", "Tastierino numerico e altri tasti", "Comandi vocali: esempi", snow.snowing() ? "Neve sui tasti: spegni" : "Neve sui tasti: accendi"}
             : new String[]{"Change brand (" + brand.name + ")", "Change remote model", "Find the right " + brand.name + " model", "I don't know the brand: try every TV", "Number pad and more keys", "Voice commands: examples", snow.snowing() ? "Snow on the buttons: turn off" : "Snow on the buttons: turn on"};
         new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setItems(items, (dl, i) -> {
-            switch (i) { case 0: pickBrand(); break; case 1: pickModel(); break; case 2: sweep(false); break; case 3: sweep(true); break; case 4: numpad(); break; case 5: voiceHelp(); break; default: snow.choose(prefs, !snow.snowing()); }
+            switch (i) { case 0: pickBrand(); break; case 1: pickModel(); break; case 2: sweep(false); break; case 3: sweep(true); break; case 4: numpad(); break; case 5: voiceHelp(); break; default: snow.choose(!snow.snowing()); }
         }).show();
     }
 

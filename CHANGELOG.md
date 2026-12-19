@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.3.1] - 2026-12-19
+- The snow turns itself off after 8 January, two weeks after Christmas, even if it was switched on by hand during the holidays; the ⋯ menu turns it back on at any time
+- The app declares its category, so launchers that sort apps into folders put it in the right one
+
 ## [2.3] - 2026-12-19
 - Snow that settles on the keys from 1 December to 6 January; it can be turned on or off at any time from the ⋯ menu
 
